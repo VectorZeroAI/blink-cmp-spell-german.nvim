@@ -60,6 +60,25 @@ return {
 
 I don't use those so I don't know, but you may contribute that.
 
+## Benchmark against blink-cmp-spell
+```sh
+PLUGIN_ROOT="$PWD" nvim --headless -u NONE -l scripts/benchmark.lua
+```
+
+Optional other variables:
+```sh
+BENCHMARK_WORD=Strasse \
+BENCHMARK_REPETITIONS=100 \
+VIM_SPELLLANG=de \
+PLUGIN_ROOT="$PWD" \
+nvim --headless -u NONE -l scripts/benchmark.lua
+```
+
+### Results
+
+**Mine is way way faster.**
+Other then that you can allways run stuff yourself and test and stuff.
+
 ## AI USAGE
 
 I did AI generate the whole thing, but I also use it myself, thus I know that it works. Feel free to open any issues on any actual bugs, I will fix them. Plus its really simple thing, and I wrote this text myself.
