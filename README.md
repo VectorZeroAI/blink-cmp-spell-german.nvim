@@ -64,6 +64,7 @@ I don't use those so I don't know, but you may contribute that.
 
 1. Supports basically any dictionary through Nuspell.
 2. Supports the neovim's .spl.add files.
+3. Supports the compound words and continues suggesting through compound words (tested for German)
 
 ### Anti features
 
