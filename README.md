@@ -60,6 +60,12 @@ return {
 
 I don't use those so I don't know, but you may contribute that.
 
+## Features
+
+1. Supports basically any dictionary through Nuspell.
+2. Supports the neovim's .spl.add files.
+
+
 ## Benchmark against blink-cmp-spell
 ```sh
 PLUGIN_ROOT="$PWD" nvim --headless -u NONE -l scripts/benchmark.lua
