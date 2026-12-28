@@ -116,7 +116,6 @@ Add the plugin as a dependency of Blink and build it with `make`:
                         max_completions = 24,
                         max_suggestions = 8,
                         personal_dictionary = 'auto', -- Neovim's &spellfile / user .add
-                        min_keyword_length = 2,
                         max_keyword_bytes = 96,
                         cache_size = 256,
                     },
