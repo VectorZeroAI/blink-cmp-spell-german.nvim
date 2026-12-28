@@ -54,7 +54,6 @@ Prefix candidates are deterministic and alphabetical after Unicode case folding.
 ## Requirements
 
 - Neovim 0.12+ (for the current Blink release), with LuaJIT and libuv.
-- `blink.cmp` v1.x installed. The configuration example pins `version = '1.*'`; Blink v2 has breaking changes to account for separately.
 - C++17 compiler and Make.
 - Nuspell development headers and library.
 - ICU development headers and libraries.

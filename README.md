@@ -65,6 +65,44 @@ I don't use those so I don't know, but you may contribute that.
 1. Supports basically any dictionary through Nuspell.
 2. Supports the neovim's .spl.add files.
 
+### Anti features
+
+Is only a blink source and not a complete spelling re-implementation. Thus follows everything besides blink completion still relies on nvim native spelling..
+
+## Requirements
+
+- Neovim 0.12+ (for the current Blink release), with LuaJIT and libuv.
+- C++17 compiler and Make.
+- Nuspell development headers and library.
+- ICU development headers and libraries.
+- A Hunspell-compatible German dictionary (`de_DE.aff` and `de_DE.dic`).
+
+### Arch Linux
+
+```sh
+sudo pacman -S --needed base-devel pkgconf nuspell hunspell-de
+```
+
+## Build
+
+From the plugin checkout:
+
+```sh
+make
+```
+
+This produces `build/blink-cmp-nuspell`.
+
+If Nuspell is installed in a non-standard location, override the build variables:
+
+```sh
+make NUSPELL_CFLAGS='-I/opt/nuspell/include' \
+     NUSPELL_LIBS='-L/opt/nuspell/lib -lnuspell' \
+     ICU_LIBS='-licuuc -licudata'
+```
+
+The worker links dynamically against Nuspell and ICU. Ensure the dynamic loader can find those libraries when Neovim starts.
+
 
 ## Benchmark against blink-cmp-spell
 ```sh
@@ -83,7 +121,7 @@ nvim --headless -u NONE -l scripts/benchmark.lua
 ### Results
 
 **Mine is way way faster.**
-Other then that you can allways run stuff yourself and test and stuff.
+Other then that you can always run stuff yourself and test and stuff.
 
 ## AI USAGE
 
