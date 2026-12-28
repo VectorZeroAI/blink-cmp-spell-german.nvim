@@ -94,36 +94,36 @@ Add the plugin as a dependency of Blink and build it with `make`:
 
 ```lua
 {
-  'saghen/blink.cmp',
-  version = '1.*', -- This source targets Blink's stable v1 custom-source API.
-  dependencies = {
-    {
-      'YOUR_GITHUB_USER/blink-cmp-nuspell',
-      build = 'make',
-    },
-  },
-  opts = {
-    sources = {
-      default = { 'lsp', 'path', 'snippets', 'buffer', 'nuspell' },
-      providers = {
-        nuspell = {
-          name = 'Nuspell',
-          module = 'blink-cmp-nuspell',
-          async = true,
-          min_keyword_length = 2,
-          opts = {
-            dictionary = 'de_DE',
-            max_completions = 24,
-            max_suggestions = 8,
-            personal_dictionary = 'auto', -- Neovim's &spellfile / user .add
-            min_keyword_length = 2,
-            max_keyword_bytes = 96,
-            cache_size = 256,
-          },
+    'saghen/blink.cmp',
+    version = '1.*', -- This source targets Blink's stable v1 custom-source API.
+    dependencies = {
+        {
+            'YOUR_GITHUB_USER/blink-cmp-nuspell',
+            build = 'make',
         },
-      },
     },
-  },
+    opts = {
+        sources = {
+            default = { 'lsp', 'path', 'snippets', 'buffer', 'nuspell' },
+            providers = {
+                nuspell = {
+                    name = 'Nuspell',
+                    module = 'blink-cmp-nuspell',
+                    async = true,
+                    min_keyword_length = 2,
+                    opts = {
+                        dictionary = 'de_DE',
+                        max_completions = 24,
+                        max_suggestions = 8,
+                        personal_dictionary = 'auto', -- Neovim's &spellfile / user .add
+                        min_keyword_length = 2,
+                        max_keyword_bytes = 96,
+                        cache_size = 256,
+                    },
+                },
+            },
+        },
+    },
 }
 ```
 
@@ -150,8 +150,8 @@ Example with a custom dictionary directory:
 
 ```lua
 opts = {
-  dictionary = 'de_DE',
-  dictionary_dirs = { vim.fn.expand('~/dicts/hunspell') },
+    dictionary = 'de_DE',
+    dictionary_dirs = { vim.fn.expand('~/dicts/hunspell') },
 }
 ```
 
@@ -227,4 +227,5 @@ The benchmark disables both plugin caches, warms both paths, and measures the fu
 
 ## Licensing
 
-The plugin code is MIT-licensed. Nuspell is a separate LGPL-3.0-or-later dependency and is neither bundled nor modified here. German dictionary files have their own licensing terms; review those before redistributing them.
+For code license see LICENSE file.
+Nuspell is a separate LGPL-3.0-or-later dependency and is neither bundled nor modified here. German dictionary files have their own licensing terms; review those before redistributing them.
